@@ -1,8 +1,9 @@
-const { createServerEntry } = require("../dist/server/server.js");
+import { createServerEntry } from "../dist/server/server.js";
+import entry from "../dist/server/server.js";
 
-module.exports = createServerEntry({
+export default createServerEntry({
   fetch: async (...args) => {
-    const entry = require("../dist/server/server.js");
-    return entry.default.fetch(...args);
+    return entry.fetch(...args);
   },
-}).default;
+});
+
