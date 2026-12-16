@@ -1,62 +1,58 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { DocPage, H2, H3, P, Code, CodeBlock, Callout } from "@/components/Doc";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/docs/faq")({
-  head: () => ({
-    meta: [
-      { title: "FAQ — ARPCODE Docs" },
-      {
-        name: "description",
-        content:
-          "Frequently asked questions about ARPCODE: API key storage, undo/redo, security model for shell commands, telemetry, offline use.",
-      },
-      { property: "og:url", content: "/docs/faq" },
-    ],
-    links: [{ rel: "canonical", href: "/docs/faq" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: [
-            {
-              "@type": "Question",
-              name: "Where are my API keys stored?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "Keys are stored in ~/.arp-code/config.json with file mode 0600 (owner read/write only). Environment variables override file values and are never persisted.",
+  head: () =>
+    buildPageHead({
+      title: "FAQ — ARPCODE Docs",
+      description:
+        "Frequently asked questions about ARPCODE: API key storage, undo/redo, security model for shell commands, telemetry, offline use.",
+      path: "/docs/faq",
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [
+              {
+                "@type": "Question",
+                name: "Where are my API keys stored?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Keys are stored in ~/.arp-code/config.json with file mode 0600 (owner read/write only). Environment variables override file values and are never persisted.",
+                },
               },
-            },
-            {
-              "@type": "Question",
-              name: "Can I undo an edit ARPCODE made?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "Use git. ARPCODE runs in your working tree, so 'git diff' and 'git checkout -- <file>' revert any change. /undo is on the v1.1 roadmap.",
+              {
+                "@type": "Question",
+                name: "Can I undo an edit ARPCODE made?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Use git. ARPCODE runs in your working tree, so 'git diff' and 'git checkout -- <file>' revert any change. /undo is on the v1.1 roadmap.",
+                },
               },
-            },
-            {
-              "@type": "Question",
-              name: "Is it safe to let ARPCODE run shell commands?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "By default every run_command call prompts you with the exact command before executing. Path traversal is blocked, output is capped, and no network tool is built in.",
+              {
+                "@type": "Question",
+                name: "Is it safe to let ARPCODE run shell commands?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "By default every run_command call prompts you with the exact command before executing. Path traversal is blocked, output is capped, and no network tool is built in.",
+                },
               },
-            },
-            {
-              "@type": "Question",
-              name: "Does ARPCODE send telemetry?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "No. ARPCODE has zero analytics, crash reporting, or usage tracking. The only outbound traffic is your chosen LLM provider.",
+              {
+                "@type": "Question",
+                name: "Does ARPCODE send telemetry?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "No. ARPCODE has zero analytics, crash reporting, or usage tracking. The only outbound traffic is your chosen LLM provider.",
+                },
               },
-            },
-          ],
-        }),
-      },
-    ],
-  }),
+            ],
+          }),
+        },
+      ],
+    }),
   component: () => (
     <DocPage
       eyebrow="docs / faq"
@@ -114,9 +110,9 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
         </li>
         <li>
           <strong className="text-foreground">Confirmation gating.</strong> With{" "}
-          <Code>confirmDestructive: true</Code> (default),
-          <Code>write_file</Code>, <Code>edit_file</Code>, and every <Code>run_command</Code> show a
-          diff or the literal command and wait for <Code>y</Code> before touching anything.
+          <Code>confirmDestructive: true</Code> (default), <Code>write_file</Code>,{" "}
+          <Code>edit_file</Code>, and every <Code>run_command</Code> show a diff or the literal
+          command and wait for <Code>y</Code> before touching anything.
         </li>
         <li>
           <strong className="text-foreground">Capped surface area.</strong> Reads cap at 50&nbsp;KB,
@@ -148,12 +144,13 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
       <P>
         Yes — via <Code>ollama</Code> as the default provider. Once a model is pulled, ARPCODE works
         with no internet at all. See{" "}
-        <a
+        <Link
           className="text-primary underline-offset-4 hover:underline"
-          href="/docs/providers#ollama"
+          to="/docs/providers"
+          hash="ollama"
         >
           Providers → Ollama
-        </a>
+        </Link>
         .
       </P>
 
@@ -203,7 +200,12 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
       <H2 id="contrib">How do I contribute or report bugs?</H2>
       <P>
         File issues and PRs on the{" "}
-        <a className="text-primary underline-offset-4 hover:underline" href="https://github.com">
+        <a
+          className="text-primary underline-offset-4 hover:underline"
+          href="https://github.com/ravitejam2007-code"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           GitHub repository
         </a>
         . Source is small (~6K LOC) and readable end-to-end — the code itself is the canonical

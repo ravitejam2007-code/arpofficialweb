@@ -1,20 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { DocPage, H2, P, Code, CodeBlock } from "@/components/Doc";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/docs/")({
-  head: () => ({
-    meta: [
-      { title: "Introduction — ARPCODE Docs" },
-      {
-        name: "description",
-        content: "What ARPCODE is, what it isn't, and how to get started in 60 seconds.",
-      },
-      { property: "og:url", content: "/docs" },
-    ],
-    links: [{ rel: "canonical", href: "/docs" }],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Introduction — ARPCODE Docs",
+      description: "What ARPCODE is, what it isn't, and how to get started in 60 seconds.",
+      path: "/docs",
+    }),
   component: DocsIndex,
 });
+
+const nextLinks = [
+  ["/docs/install", "Install", "Install via npm, pnpm, or bun and run your first session."],
+  ["/docs/providers", "Providers", "Configure OpenRouter, Ollama, Groq, or Gemini."],
+  ["/docs/commands", "Slash Commands", "Every command available in the prompt."],
+  ["/docs/tools", "Tools", "The six built-in tools and their safety rules."],
+  ["/docs/config", "Configuration", "Schema reference for ~/.arp-code/config.json."],
+  ["/docs/changelog", "Changelog", "Release notes and upcoming roadmap."],
+] as const;
 
 function DocsIndex() {
   return (
@@ -32,14 +37,14 @@ function DocsIndex() {
         .
       </P>
 
-      <H2>What ARPCODE is</H2>
+      <H2 id="what-arpcode-is">What ARPCODE is</H2>
       <P>
         A small, fast, MIT-licensed CLI that talks to LLMs over a pluggable provider interface
         (OpenRouter, Ollama, Groq, Gemini). It can read your code, propose plans, execute tools, and
         persist conversations — all from the terminal.
       </P>
 
-      <H2>60-second tour</H2>
+      <H2 id="tour">60-second tour</H2>
       <CodeBlock lang="bash">{`# 1. Install
 npm install -g arp-code
 
@@ -52,15 +57,9 @@ cd ~/projects/myapp && arpcode
 # 4. Switch modes with Tab — CHAT · PLAN · BUILD
 # 5. Ask away.`}</CodeBlock>
 
-      <H2>Where to go next</H2>
+      <H2 id="next">Where to go next</H2>
       <ul className="space-y-1.5 list-none pl-0">
-        {[
-          ["/docs/install", "Install", "Install via npm, pnpm, or bun and run your first session."],
-          ["/docs/providers", "Providers", "Configure OpenRouter, Ollama, Groq, or Gemini."],
-          ["/docs/commands", "Slash Commands", "Every command available in the prompt."],
-          ["/docs/tools", "Tools", "The six built-in tools and their safety rules."],
-          ["/docs/config", "Configuration", "Schema reference for ~/.arp-code/config.json."],
-        ].map(([href, t, d]) => (
+        {nextLinks.map(([href, t, d]) => (
           <li key={href} className="border-l-2 border-border hover:border-primary pl-4 py-1">
             <Link to={href} className="font-mono text-primary">
               {t}
@@ -70,10 +69,15 @@ cd ~/projects/myapp && arpcode
         ))}
       </ul>
 
-      <H2>Need help?</H2>
+      <H2 id="help">Need help?</H2>
       <P>
         File issues on{" "}
-        <a href="https://github.com" className="text-primary underline-offset-4 hover:underline">
+        <a
+          href="https://github.com/ravitejam2007-code"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary underline-offset-4 hover:underline"
+        >
           GitHub
         </a>{" "}
         or read the source — it's all in <Code>src/</Code>.

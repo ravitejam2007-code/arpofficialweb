@@ -1,25 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DocPage, H2, H3, P, Code, CodeBlock, Table } from "@/components/Doc";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/docs/config")({
-  head: () => ({
-    meta: [
-      { title: "Configuration — ARPCODE Docs" },
-      {
-        name: "description",
-        content: "ARPCODE configuration schema. ~/.arp-code/config.json fields and defaults.",
-      },
-      { property: "og:url", content: "/docs/config" },
-    ],
-    links: [{ rel: "canonical", href: "/docs/config" }],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Configuration — ARPCODE Docs",
+      description: "ARPCODE configuration schema. ~/.arp-code/config.json fields and defaults.",
+      path: "/docs/config",
+    }),
   component: () => (
     <DocPage
       eyebrow="docs / config"
       title="Configuration"
       lead="ARPCODE stores its config at ~/.arp-code/config.json. The schema is validated with Zod on read and write."
     >
-      <H2>Example</H2>
+      <H2 id="example">Example</H2>
       <CodeBlock lang="json">{`{
   "version": 1,
   "defaultProvider": "openrouter",
@@ -41,7 +37,7 @@ export const Route = createFileRoute("/docs/config")({
   "temperature": 0.2
 }`}</CodeBlock>
 
-      <H2>Schema reference</H2>
+      <H2 id="schema">Schema reference</H2>
       <Table
         headers={["Key", "Type", "Default", "Notes"]}
         rows={[
@@ -73,13 +69,13 @@ export const Route = createFileRoute("/docs/config")({
         ]}
       />
 
-      <H2>Editing config</H2>
+      <H2 id="editing">Editing config</H2>
       <P>
         You can edit the JSON file directly, or use <Code>/connect &lt;provider&gt;</Code> from
         inside the TUI.
       </P>
 
-      <H2>Reset to defaults</H2>
+      <H2 id="reset">Reset to defaults</H2>
       <CodeBlock lang="bash">{`rm ~/.arp-code/config.json
 arpcode   # re-runs onboarding`}</CodeBlock>
     </DocPage>

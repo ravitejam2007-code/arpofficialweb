@@ -1,26 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DocPage, H2, H3, P, Code, CodeBlock, Table, Callout } from "@/components/Doc";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/docs/tools")({
-  head: () => ({
-    meta: [
-      { title: "Tools — ARPCODE Docs" },
-      {
-        name: "description",
-        content:
-          "Complete reference for the six built-in ARPCODE tools: inputs, outputs, safety, path rules, and examples.",
-      },
-      { property: "og:url", content: "/docs/tools" },
-    ],
-    links: [{ rel: "canonical", href: "/docs/tools" }],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Tools — ARPCODE Docs",
+      description:
+        "Complete reference for the six built-in ARPCODE tools: inputs, outputs, safety, path rules, and examples.",
+      path: "/docs/tools",
+    }),
   component: () => (
     <DocPage
       eyebrow="docs / tools"
       title="Tooling Reference"
       lead="Six tools the LLM can call. Each one runs through path-safety checks; destructive operations require confirmation."
     >
-      <H2>Tool call format</H2>
+      <H2 id="format">Tool call format</H2>
       <CodeBlock lang="text">{`[tool_name] {"arg":"value","arg2":42}`}</CodeBlock>
       <P>
         The parser is forgiving — partial JSON, single-line, and quoted-text fallbacks all work.
@@ -78,7 +74,7 @@ export const Route = createFileRoute("/docs/tools")({
         </li>
       </ul>
       <Callout kind="warn">
-        Overwrites without prompting when <Code>confirmDestructive: false</Code>. With the default
+        Overwrites without prompting when <Code>confirmDestructive: false</Code>. With the default{" "}
         <Code>true</Code> setting, ARPCODE shows a diff and asks before touching disk.
       </Callout>
 
@@ -169,9 +165,8 @@ export const Route = createFileRoute("/docs/tools")({
       </ul>
       <Callout kind="warn">
         With <Code>confirmDestructive: true</Code> (default), <strong>every</strong>{" "}
-        <Code>run_command</Code>
-        call prompts you with the exact command before executing. You can approve once or for the
-        whole session.
+        <Code>run_command</Code> call prompts you with the exact command before executing. You can
+        approve once or for the whole session.
       </Callout>
 
       <H2 id="safety">Safety and path rules</H2>
@@ -209,7 +204,7 @@ export const Route = createFileRoute("/docs/tools")({
         </li>
       </ul>
 
-      <H2>Disabling confirmations</H2>
+      <H2 id="disabling-confirmations">Disabling confirmations</H2>
       <P>
         Power users can flip <Code>confirmDestructive: false</Code> in config. Do this only for
         sandboxes or CI — once off, every <Code>write_file</Code>, <Code>edit_file</Code>, and{" "}

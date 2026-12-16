@@ -16,7 +16,7 @@ export function DocPage({
   return (
     <article className="max-w-3xl">
       <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">{eyebrow}</p>
-      <h1 className="mt-2 font-mono text-4xl font-bold tracking-tight">{title}</h1>
+      <h1 className="mt-2 font-mono text-3xl sm:text-4xl font-bold tracking-tight">{title}</h1>
       {lead && <p className="mt-4 text-lg text-muted-foreground leading-relaxed">{lead}</p>}
       <div className="mt-8 space-y-6 text-[15px] leading-relaxed">{children}</div>
     </article>
@@ -25,17 +25,36 @@ export function DocPage({
 
 export function H2({ children, id }: { children: ReactNode; id?: string }) {
   return (
-    <h2 id={id} className="mt-12 font-mono text-2xl font-bold border-b border-border pb-2">
+    <h2
+      id={id}
+      className="group mt-12 scroll-mt-20 font-mono text-2xl font-bold border-b border-border pb-2"
+    >
       {children}
+      {id && (
+        <a
+          href={`#${id}`}
+          aria-label="Link to section"
+          className="ml-2 text-muted-foreground opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-primary transition-opacity"
+        >
+          #
+        </a>
+      )}
     </h2>
   );
 }
-export function H3({ children }: { children: ReactNode }) {
-  return <h3 className="mt-8 font-mono text-lg font-semibold text-foreground">{children}</h3>;
+
+export function H3({ children, id }: { children: ReactNode; id?: string }) {
+  return (
+    <h3 id={id} className="mt-8 scroll-mt-20 font-mono text-lg font-semibold text-foreground">
+      {children}
+    </h3>
+  );
 }
+
 export function P({ children }: { children: ReactNode }) {
   return <p className="text-muted-foreground">{children}</p>;
 }
+
 export function Code({ children }: { children: ReactNode }) {
   return (
     <code className="bg-card border border-border px-1.5 py-0.5 text-[13px] text-accent">
@@ -43,6 +62,7 @@ export function Code({ children }: { children: ReactNode }) {
     </code>
   );
 }
+
 function extractText(node: ReactNode): string {
   if (node == null || typeof node === "boolean") return "";
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -67,6 +87,7 @@ export function CodeBlock({ children, lang }: { children: ReactNode; lang?: stri
     </div>
   );
 }
+
 export function Callout({
   kind = "note",
   children,
@@ -77,6 +98,7 @@ export function Callout({
   const cls = kind === "warn" ? "border-amber bg-amber/10" : "border-primary bg-primary/5";
   return <div className={`border-l-2 ${cls} px-4 py-3 text-sm`}>{children}</div>;
 }
+
 export function Table({ headers, rows }: { headers: string[]; rows: ReactNode[][] }) {
   return (
     <div className="overflow-x-auto border border-border">

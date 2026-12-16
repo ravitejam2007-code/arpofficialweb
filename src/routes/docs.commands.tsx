@@ -1,19 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DocPage, H2, P, Code, Table } from "@/components/Doc";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/docs/commands")({
-  head: () => ({
-    meta: [
-      { title: "Slash Commands — ARPCODE Docs" },
-      {
-        name: "description",
-        content:
-          "Reference for every slash command in ARPCODE: /init, /plan, /build, /chat, /models, /connect, /export, and more.",
-      },
-      { property: "og:url", content: "/docs/commands" },
-    ],
-    links: [{ rel: "canonical", href: "/docs/commands" }],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Slash Commands — ARPCODE Docs",
+      description:
+        "Reference for every slash command in ARPCODE: /init, /plan, /build, /chat, /models, /connect, /export, and more.",
+      path: "/docs/commands",
+    }),
   component: () => (
     <DocPage
       eyebrow="docs / commands"
@@ -36,11 +32,12 @@ export const Route = createFileRoute("/docs/commands")({
           [<Code>/exit</Code>, "✅", "Quit ARPCODE"],
           [<Code>/diff</Code>, "🔄", "Show git diff (planned)"],
           [<Code>/undo</Code>, "🔄", "Revert to last git checkpoint (planned)"],
+          [<Code>/redo</Code>, "🔄", "Re-apply a reverted git checkpoint (planned)"],
           [<Code>/mcps</Code>, "🔄", "MCP server management (planned)"],
         ]}
       />
 
-      <H2>Keyboard shortcuts</H2>
+      <H2 id="shortcuts">Keyboard shortcuts</H2>
       <Table
         headers={["Keys", "Action"]}
         rows={[
@@ -52,7 +49,7 @@ export const Route = createFileRoute("/docs/commands")({
         ]}
       />
 
-      <H2>File references</H2>
+      <H2 id="file-references">File references</H2>
       <P>
         Reference files inline with <Code>@path/to/file</Code> or{" "}
         <Code>{"{file:path/to/file}"}</Code>. ARPCODE inlines the file contents (up to 50&nbsp;KB)

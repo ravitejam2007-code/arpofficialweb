@@ -38,7 +38,7 @@ This repository (`ARP-Landing-page`) contains the official high-performance web 
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) v18+ or [Bun](https://bun.sh/)
+- [Node.js](https://nodejs.org/) v20.19+ (or v22.12+) or [Bun](https://bun.sh/)
 - `npm` or `bun`
 
 ### Installation & Development
@@ -61,13 +61,14 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to see the l
 
 ## 📜 Available Scripts
 
-| Command           | Description                                                 |
-| ----------------- | ----------------------------------------------------------- |
-| `npm run dev`     | Starts the Vite development server with SSR support         |
-| `npm run build`   | Builds client and SSR bundles for production deployment     |
-| `npm run preview` | Previews the production build locally                       |
-| `npm run lint`    | Runs ESLint to check for code quality and formatting issues |
-| `npm run format`  | Formats all files across the repository with Prettier       |
+| Command             | Description                                                 |
+| ------------------- | ----------------------------------------------------------- |
+| `npm run dev`       | Starts the Vite development server with SSR support         |
+| `npm run build`     | Builds client and SSR bundles for production deployment     |
+| `npm run preview`   | Previews the production build locally                       |
+| `npm run typecheck` | Runs TypeScript compiler type checking                      |
+| `npm run lint`      | Runs ESLint to check for code quality and formatting issues |
+| `npm run format`    | Formats all files across the repository with Prettier       |
 
 ---
 
@@ -79,13 +80,13 @@ ARP-Landing-page/
 ├── public/                # Static assets (favicon, icons, robots.txt)
 ├── src/
 │   ├── components/        # React components (SiteHeader, SiteFooter, Terminal, Doc, UI)
-│   ├── hooks/             # Custom React hooks (useMobile, etc.)
-│   ├── lib/               # Utility functions (cn helper, etc.)
+│   ├── hooks/             # Custom React hooks (useIsMobile, etc.)
+│   ├── lib/               # Utility functions (cn, SEO head builder)
 │   ├── routes/            # TanStack Router file-based routes
 │   │   ├── __root.tsx     # Root layout & meta tags
 │   │   ├── index.tsx      # Main landing page
 │   │   ├── docs.tsx       # Documentation sidebar layout
-│   │   └── docs.*.tsx     # Docs pages (install, providers, commands, tools, config, faq)
+│   │   └── docs.*.tsx     # Docs pages (install, providers, commands, tools, config, faq, changelog)
 │   ├── router.tsx         # Router configuration & QueryClient integration
 │   └── server.ts          # TanStack Start SSR entry handler
 ├── eslint.config.js       # ESLint 9 configuration

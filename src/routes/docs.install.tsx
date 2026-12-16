@@ -1,26 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DocPage, H2, H3, P, Code, CodeBlock, Callout } from "@/components/Doc";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/docs/install")({
-  head: () => ({
-    meta: [
-      { title: "Install — ARPCODE Docs" },
-      {
-        name: "description",
-        content:
-          "Install ARPCODE on macOS, Windows, and Linux. Step-by-step Node.js setup, package manager commands, PATH troubleshooting.",
-      },
-      { property: "og:url", content: "/docs/install" },
-    ],
-    links: [{ rel: "canonical", href: "/docs/install" }],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Install — ARPCODE Docs",
+      description:
+        "Install ARPCODE on macOS, Windows, and Linux. Step-by-step Node.js setup, package manager commands, PATH troubleshooting.",
+      path: "/docs/install",
+    }),
   component: () => (
     <DocPage
       eyebrow="docs / install"
       title="Install ARPCODE"
       lead="A complete, platform-by-platform install guide. Pick your OS, install Node.js 20+, then a single npm command gets you the CLI."
     >
-      <H2>Requirements</H2>
+      <H2 id="requirements">Requirements</H2>
       <ul className="list-disc pl-6 text-muted-foreground space-y-1">
         <li>
           Node.js <strong className="text-foreground">≥ 20.0.0</strong> (ESM runtime)
@@ -91,8 +87,7 @@ npm install -g arp-code`}</CodeBlock>
 
       <Callout kind="warn">
         Use <strong>Windows Terminal 1.18+</strong> for proper truecolor and Unicode rendering. The
-        legacy
-        <Code>cmd.exe</Code> console will display ARPCODE but with degraded colors.
+        legacy <Code>cmd.exe</Code> console will display ARPCODE but with degraded colors.
       </Callout>
 
       <H2 id="linux">Linux</H2>
@@ -121,7 +116,7 @@ echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
 source ~/.bashrc
 npm install -g arp-code`}</CodeBlock>
 
-      <H2>All platforms — alternative package managers</H2>
+      <H2 id="package-managers">All platforms — alternative package managers</H2>
       <CodeBlock lang="bash">{`pnpm add -g arp-code
 bun  add -g arp-code
 yarn global add arp-code`}</CodeBlock>
@@ -130,14 +125,14 @@ yarn global add arp-code`}</CodeBlock>
         <Code>arpcode</Code>.
       </P>
 
-      <H2>Verify the install</H2>
+      <H2 id="verify">Verify the install</H2>
       <CodeBlock lang="bash">{`arpcode --version
 # arp-code 1.0.1
 
 arpcode --help
 # Lists all flags and subcommands`}</CodeBlock>
 
-      <H2>First run</H2>
+      <H2 id="first-run">First run</H2>
       <P>
         The first launch opens a 4-step onboarding wizard: pick a default provider, paste an API key
         (or skip for Ollama), choose a theme, and you're in. Config is written to{" "}
@@ -145,15 +140,22 @@ arpcode --help
       </P>
       <Callout>
         Prefer running locally? Install{" "}
-        <a href="https://ollama.ai" className="text-primary underline-offset-4 hover:underline">
+        <a
+          href="https://ollama.ai"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary underline-offset-4 hover:underline"
+        >
           Ollama
         </a>{" "}
         first — ARPCODE auto-discovers a server on <Code>http://127.0.0.1:11434</Code> and skips the
         API-key step entirely.
       </Callout>
 
-      <H2>Troubleshooting</H2>
-      <H3>`arpcode: command not found`</H3>
+      <H2 id="troubleshooting">Troubleshooting</H2>
+      <H3>
+        <Code>arpcode: command not found</Code>
+      </H3>
       <P>
         Your shell's <Code>PATH</Code> doesn't include npm's global bin directory. Run:
       </P>
@@ -161,7 +163,9 @@ arpcode --help
 # macOS/Linux: append <prefix>/bin to PATH
 # Windows:     append <prefix>     (it contains arpcode.cmd)`}</CodeBlock>
 
-      <H3>`EACCES` permission errors on Linux/macOS</H3>
+      <H3>
+        <Code>EACCES</Code> permission errors on Linux/macOS
+      </H3>
       <P>See the "Avoid sudo" snippet above, or use nvm.</P>
 
       <H3>Garbled box-drawing characters</H3>
@@ -170,7 +174,7 @@ arpcode --help
         WezTerm, Alacritty).
       </P>
 
-      <H2>Uninstall</H2>
+      <H2 id="uninstall">Uninstall</H2>
       <CodeBlock lang="bash">{`npm uninstall -g arp-code
 rm -rf ~/.arp-code   # remove config, sessions, AGENTS cache`}</CodeBlock>
     </DocPage>

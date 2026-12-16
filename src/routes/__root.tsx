@@ -1,35 +1,16 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { MotionConfig } from "motion/react";
+import type { ReactNode } from "react";
 
+import { NotFoundPage } from "@/components/NotFound";
 import appCss from "../styles.css?url";
-
-function NotFoundComponent() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 font-mono">
-      <div className="max-w-md text-center">
-        <p className="text-xs uppercase tracking-[0.3em] text-primary">error · 404</p>
-        <h1 className="mt-4 text-5xl font-bold text-foreground">route not found</h1>
-        <p className="mt-3 text-sm text-muted-foreground">
-          $ cd {`<requested-path>`} → no such directory.
-        </p>
-        <Link
-          to="/"
-          className="mt-6 inline-block border border-primary px-4 py-2 text-sm text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-        >
-          ~/return-home
-        </Link>
-      </div>
-    </div>
-  );
-}
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
@@ -45,17 +26,18 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
+            type="button"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="border border-primary px-4 py-2 text-sm text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+            className="border border-primary px-4 py-2 text-sm text-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
           >
             retry()
           </button>
           <a
             href="/"
-            className="border border-border px-4 py-2 text-sm text-foreground hover:bg-muted"
+            className="border border-border px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
           >
             cd ~
           </a>
@@ -79,7 +61,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "ARPCODE" },
       { property: "og:site_name", content: "ARPCODE" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
       { name: "theme-color", content: "#0e1116" },
       { property: "og:title", content: "ARPCODE — Terminal AI Coding Assistant" },
       { name: "twitter:title", content: "ARPCODE — Terminal AI Coding Assistant" },
@@ -107,7 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
+  notFoundComponent: NotFoundPage,
   errorComponent: ErrorComponent,
 });
 
@@ -129,7 +111,9 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <MotionConfig reducedMotion="user">
+        <Outlet />
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

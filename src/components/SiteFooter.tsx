@@ -18,28 +18,33 @@ export function SiteFooter() {
             <div className="text-foreground mb-3">docs</div>
             <ul className="space-y-1.5 text-muted-foreground">
               <li>
-                <Link to="/docs/install" className="hover:text-primary">
+                <Link to="/docs/install" className="hover:text-primary transition-colors">
                   install
                 </Link>
               </li>
               <li>
-                <Link to="/docs/providers" className="hover:text-primary">
+                <Link to="/docs/providers" className="hover:text-primary transition-colors">
                   providers
                 </Link>
               </li>
               <li>
-                <Link to="/docs/commands" className="hover:text-primary">
+                <Link to="/docs/commands" className="hover:text-primary transition-colors">
                   commands
                 </Link>
               </li>
               <li>
-                <Link to="/docs/tools" className="hover:text-primary">
+                <Link to="/docs/tools" className="hover:text-primary transition-colors">
                   tools
                 </Link>
               </li>
               <li>
-                <Link to="/docs/config" className="hover:text-primary">
+                <Link to="/docs/config" className="hover:text-primary transition-colors">
                   config
+                </Link>
+              </li>
+              <li>
+                <Link to="/docs/faq" className="hover:text-primary transition-colors">
+                  faq
                 </Link>
               </li>
             </ul>
@@ -48,22 +53,37 @@ export function SiteFooter() {
             <div className="text-foreground mb-3">project</div>
             <ul className="space-y-1.5 text-muted-foreground">
               <li>
-                <a href="https://github.com" className="hover:text-primary">
+                <a
+                  href="https://github.com/ravitejam2007-code"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors"
+                >
                   GitHub
                 </a>
               </li>
               <li>
-                <a href="https://www.npmjs.com/package/arp-code" className="hover:text-primary">
+                <a
+                  href="https://www.npmjs.com/package/arp-code"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors"
+                >
                   npm
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-primary">
+                <Link to="/docs/changelog" className="hover:text-primary transition-colors">
                   Changelog
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-primary">
+                <a
+                  href="https://opensource.org/licenses/MIT"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors"
+                >
                   License (MIT)
                 </a>
               </li>

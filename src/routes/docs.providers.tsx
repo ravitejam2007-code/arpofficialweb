@@ -1,19 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DocPage, H2, H3, P, Code, CodeBlock, Table, Callout } from "@/components/Doc";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/docs/providers")({
-  head: () => ({
-    meta: [
-      { title: "Providers — ARPCODE Docs" },
-      {
-        name: "description",
-        content:
-          "Configure OpenRouter, Ollama, Groq, and Gemini. Required environment variables, API key sources, and example config blocks.",
-      },
-      { property: "og:url", content: "/docs/providers" },
-    ],
-    links: [{ rel: "canonical", href: "/docs/providers" }],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Providers — ARPCODE Docs",
+      description:
+        "Configure OpenRouter, Ollama, Groq, and Gemini. Required environment variables, API key sources, and example config blocks.",
+      path: "/docs/providers",
+    }),
   component: () => (
     <DocPage
       eyebrow="docs / providers"
@@ -65,6 +61,8 @@ export const Route = createFileRoute("/docs/providers")({
         <a
           className="text-primary underline-offset-4 hover:underline"
           href="https://openrouter.ai/keys"
+          target="_blank"
+          rel="noopener noreferrer"
         >
           openrouter.ai/keys
         </a>
@@ -144,6 +142,8 @@ arpcode`}</CodeBlock>
         <a
           className="text-primary underline-offset-4 hover:underline"
           href="https://console.groq.com/keys"
+          target="_blank"
+          rel="noopener noreferrer"
         >
           console.groq.com/keys
         </a>
@@ -176,6 +176,8 @@ arpcode
         <a
           className="text-primary underline-offset-4 hover:underline"
           href="https://aistudio.google.com/apikey"
+          target="_blank"
+          rel="noopener noreferrer"
         >
           aistudio.google.com/apikey
         </a>{" "}
@@ -197,13 +199,13 @@ arpcode
   }
 }`}</CodeBlock>
 
-      <H2>Switching providers at runtime</H2>
+      <H2 id="runtime-switching">Switching providers at runtime</H2>
       <P>
         Open the model picker with <Code>Ctrl+P → models</Code>, or run <Code>/models</Code> to
         fuzzy-search across every configured provider.
       </P>
 
-      <H2>Fallback chain</H2>
+      <H2 id="fallback">Fallback chain</H2>
       <P>
         If your default provider returns an error (rate-limit, network, 5xx), the provider manager
         automatically retries against the next configured provider. Order is:
@@ -216,7 +218,7 @@ arpcode
         <li>Surface the original error if all fail</li>
       </ol>
 
-      <H2>Where keys are stored</H2>
+      <H2 id="storage">Where keys are stored</H2>
       <P>
         Keys live in <Code>~/.arp-code/config.json</Code> with file mode <Code>0600</Code> (owner
         read/write only). Env vars override file values and are never persisted to disk.

@@ -18,6 +18,7 @@ import { Route as DocsInstallRouteImport } from './routes/docs.install'
 import { Route as DocsFaqRouteImport } from './routes/docs.faq'
 import { Route as DocsConfigRouteImport } from './routes/docs.config'
 import { Route as DocsCommandsRouteImport } from './routes/docs.commands'
+import { Route as DocsChangelogRouteImport } from './routes/docs.changelog'
 
 const DocsRoute = DocsRouteImport.update({
   id: '/docs',
@@ -64,10 +65,16 @@ const DocsCommandsRoute = DocsCommandsRouteImport.update({
   path: '/commands',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsChangelogRoute = DocsChangelogRouteImport.update({
+  id: '/changelog',
+  path: '/changelog',
+  getParentRoute: () => DocsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/docs': typeof DocsRouteWithChildren
+  '/docs/changelog': typeof DocsChangelogRoute
   '/docs/commands': typeof DocsCommandsRoute
   '/docs/config': typeof DocsConfigRoute
   '/docs/faq': typeof DocsFaqRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/docs/changelog': typeof DocsChangelogRoute
   '/docs/commands': typeof DocsCommandsRoute
   '/docs/config': typeof DocsConfigRoute
   '/docs/faq': typeof DocsFaqRoute
@@ -90,6 +98,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/docs': typeof DocsRouteWithChildren
+  '/docs/changelog': typeof DocsChangelogRoute
   '/docs/commands': typeof DocsCommandsRoute
   '/docs/config': typeof DocsConfigRoute
   '/docs/faq': typeof DocsFaqRoute
@@ -103,6 +112,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/docs'
+    | '/docs/changelog'
     | '/docs/commands'
     | '/docs/config'
     | '/docs/faq'
@@ -113,6 +123,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/docs/changelog'
     | '/docs/commands'
     | '/docs/config'
     | '/docs/faq'
@@ -124,6 +135,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/docs'
+    | '/docs/changelog'
     | '/docs/commands'
     | '/docs/config'
     | '/docs/faq'
@@ -203,10 +215,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsCommandsRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/changelog': {
+      id: '/docs/changelog'
+      path: '/changelog'
+      fullPath: '/docs/changelog'
+      preLoaderRoute: typeof DocsChangelogRouteImport
+      parentRoute: typeof DocsRoute
+    }
   }
 }
 
 interface DocsRouteChildren {
+  DocsChangelogRoute: typeof DocsChangelogRoute
   DocsCommandsRoute: typeof DocsCommandsRoute
   DocsConfigRoute: typeof DocsConfigRoute
   DocsFaqRoute: typeof DocsFaqRoute
@@ -217,6 +237,7 @@ interface DocsRouteChildren {
 }
 
 const DocsRouteChildren: DocsRouteChildren = {
+  DocsChangelogRoute: DocsChangelogRoute,
   DocsCommandsRoute: DocsCommandsRoute,
   DocsConfigRoute: DocsConfigRoute,
   DocsFaqRoute: DocsFaqRoute,
