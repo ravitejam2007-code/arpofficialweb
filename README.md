@@ -86,7 +86,7 @@ ARP-Landing-page/
 │   │   ├── __root.tsx     # Root layout & meta tags
 │   │   ├── index.tsx      # Main landing page
 │   │   ├── docs.tsx       # Documentation sidebar layout
-│   │   └── docs.*.tsx     # Docs pages (install, providers, commands, tools, config, faq, changelog)
+│   │   └── docs.*.tsx     # Docs pages (install, providers, commands, tools, config, security, faq, changelog)
 │   ├── router.tsx         # Router configuration & QueryClient integration
 │   └── server.ts          # TanStack Start SSR entry handler
 ├── eslint.config.js       # ESLint 9 configuration

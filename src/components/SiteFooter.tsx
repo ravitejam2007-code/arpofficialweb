@@ -54,6 +54,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link to="/docs/security" className="hover:text-primary transition-colors">
+                  security
+                </Link>
+              </li>
+              <li>
                 <Link to="/docs/faq" className="hover:text-primary transition-colors">
                   faq
                 </Link>

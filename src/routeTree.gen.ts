@@ -18,6 +18,7 @@ import { Route as DocsConfigRouteImport } from './routes/docs.config'
 import { Route as DocsFaqRouteImport } from './routes/docs.faq'
 import { Route as DocsInstallRouteImport } from './routes/docs.install'
 import { Route as DocsProvidersRouteImport } from './routes/docs.providers'
+import { Route as DocsSecurityRouteImport } from './routes/docs.security'
 import { Route as DocsToolsRouteImport } from './routes/docs.tools'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +66,11 @@ const DocsProvidersRoute = DocsProvidersRouteImport.update({
   path: '/providers',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsSecurityRoute = DocsSecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsToolsRoute = DocsToolsRouteImport.update({
   id: '/tools',
   path: '/tools',
@@ -80,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/docs/faq': typeof DocsFaqRoute
   '/docs/install': typeof DocsInstallRoute
   '/docs/providers': typeof DocsProvidersRoute
+  '/docs/security': typeof DocsSecurityRoute
   '/docs/tools': typeof DocsToolsRoute
   '/docs/': typeof DocsIndexRoute
 }
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/docs/faq': typeof DocsFaqRoute
   '/docs/install': typeof DocsInstallRoute
   '/docs/providers': typeof DocsProvidersRoute
+  '/docs/security': typeof DocsSecurityRoute
   '/docs/tools': typeof DocsToolsRoute
   '/docs': typeof DocsIndexRoute
 }
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/docs/faq': typeof DocsFaqRoute
   '/docs/install': typeof DocsInstallRoute
   '/docs/providers': typeof DocsProvidersRoute
+  '/docs/security': typeof DocsSecurityRoute
   '/docs/tools': typeof DocsToolsRoute
   '/docs/': typeof DocsIndexRoute
 }
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/docs/faq'
     | '/docs/install'
     | '/docs/providers'
+    | '/docs/security'
     | '/docs/tools'
     | '/docs/'
   fileRoutesByTo: FileRoutesByTo
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/docs/faq'
     | '/docs/install'
     | '/docs/providers'
+    | '/docs/security'
     | '/docs/tools'
     | '/docs'
   id:
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/docs/faq'
     | '/docs/install'
     | '/docs/providers'
+    | '/docs/security'
     | '/docs/tools'
     | '/docs/'
   fileRoutesById: FileRoutesById
@@ -215,6 +227,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsProvidersRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/security': {
+      id: '/docs/security'
+      path: '/security'
+      fullPath: '/docs/security'
+      preLoaderRoute: typeof DocsSecurityRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/tools': {
       id: '/docs/tools'
       path: '/tools'
@@ -232,6 +251,7 @@ interface DocsRouteChildren {
   DocsFaqRoute: typeof DocsFaqRoute
   DocsInstallRoute: typeof DocsInstallRoute
   DocsProvidersRoute: typeof DocsProvidersRoute
+  DocsSecurityRoute: typeof DocsSecurityRoute
   DocsToolsRoute: typeof DocsToolsRoute
   DocsIndexRoute: typeof DocsIndexRoute
 }
@@ -243,6 +263,7 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsFaqRoute: DocsFaqRoute,
   DocsInstallRoute: DocsInstallRoute,
   DocsProvidersRoute: DocsProvidersRoute,
+  DocsSecurityRoute: DocsSecurityRoute,
   DocsToolsRoute: DocsToolsRoute,
   DocsIndexRoute: DocsIndexRoute,
 }

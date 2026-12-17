@@ -19,6 +19,7 @@ const nextLinks = [
   ["/docs/commands", "Slash Commands", "Every command available in the prompt."],
   ["/docs/tools", "Tools", "The six built-in tools and their safety rules."],
   ["/docs/config", "Configuration", "Schema reference for ~/.arp-code/config.json."],
+  ["/docs/security", "Security", "API key storage, confirmations, and tool boundaries."],
   ["/docs/changelog", "Changelog", "Release notes and upcoming roadmap."],
 ] as const;
 

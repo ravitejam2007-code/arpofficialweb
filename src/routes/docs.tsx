@@ -28,6 +28,7 @@ interface DocNavItem {
     | "/docs/commands"
     | "/docs/tools"
     | "/docs/config"
+    | "/docs/security"
     | "/docs/faq"
     | "/docs/changelog";
   label: string;
@@ -49,6 +50,7 @@ const sections: { label: string; items: DocNavItem[] }[] = [
       { to: "/docs/commands", label: "Slash Commands" },
       { to: "/docs/tools", label: "Tools" },
       { to: "/docs/config", label: "Configuration" },
+      { to: "/docs/security", label: "Security" },
     ],
   },
   {
