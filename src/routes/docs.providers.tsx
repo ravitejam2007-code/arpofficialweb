@@ -7,7 +7,7 @@ export const Route = createFileRoute("/docs/providers")({
     buildPageHead({
       title: "Providers — ARPCODE Docs",
       description:
-        "Configure OpenRouter, Ollama, Groq, and Gemini. Required environment variables, API key sources, and example config blocks.",
+        "Configure OpenRouter, Ollama, Groq, and Gemini. Required environment variables, API key sources, quota links, and example config blocks.",
       path: "/docs/providers",
     }),
   component: () => (
@@ -17,29 +17,56 @@ export const Route = createFileRoute("/docs/providers")({
       lead="ARPCODE ships with four providers. Each one has a guided /connect flow, an env-var override, and a JSON config block."
     >
       <Table
-        headers={["Provider", "Type", "Free tier", "Env var", "Default model"]}
+        headers={["Provider", "Type", "Free tier & quotas", "Env var", "Model example"]}
         rows={[
           [
             <Code>openrouter</Code>,
             "Cloud aggregator",
-            "Yes (free-model filter)",
+            <a
+              className="text-primary underline-offset-4 hover:underline"
+              href="https://openrouter.ai/docs/api/reference/limits"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Free-tier filter &amp; limits
+            </a>,
             <Code>OPENROUTER_API_KEY</Code>,
-            "anthropic/claude-3.5-sonnet",
+            <Code>&lt;model-id&gt;</Code>,
           ],
-          [<Code>ollama</Code>, "Local", "Unlimited", <Code>OLLAMA_HOST</Code>, "llama3.1:8b"],
+          [
+            <Code>ollama</Code>,
+            "Local",
+            "Local (no API quota)",
+            <Code>OLLAMA_HOST</Code>,
+            <Code>&lt;model-id&gt;</Code>,
+          ],
           [
             <Code>groq</Code>,
             "Cloud",
-            "Generous",
+            <a
+              className="text-primary underline-offset-4 hover:underline"
+              href="https://console.groq.com/docs/rate-limits"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Groq rate limits
+            </a>,
             <Code>GROQ_API_KEY</Code>,
-            "llama-3.1-70b-versatile",
+            <Code>&lt;model-id&gt;</Code>,
           ],
           [
             <Code>gemini</Code>,
             "Cloud",
-            "1500 req/day",
+            <a
+              className="text-primary underline-offset-4 hover:underline"
+              href="https://ai.google.dev/gemini-api/docs/rate-limits"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Gemini rate limits
+            </a>,
             <Code>GEMINI_API_KEY</Code>,
-            "gemini-1.5-flash",
+            <Code>&lt;model-id&gt;</Code>,
           ],
         ]}
       />
@@ -52,7 +79,25 @@ export const Route = createFileRoute("/docs/providers")({
       <H2 id="openrouter">OpenRouter</H2>
       <P>
         <strong>Best for:</strong> trying many models without separate accounts, or staying on the
-        free tier.
+        free tier. See{" "}
+        <a
+          className="text-primary underline-offset-4 hover:underline"
+          href="https://openrouter.ai/models?max_price=0"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          free models
+        </a>{" "}
+        and{" "}
+        <a
+          className="text-primary underline-offset-4 hover:underline"
+          href="https://openrouter.ai/docs/api/reference/limits"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          rate limits
+        </a>
+        .
       </P>
 
       <H3>1. Get a key</H3>
@@ -83,13 +128,13 @@ arpcode`}</CodeBlock>
   "defaultProvider": "openrouter",
   "openrouter": {
     "apiKey": "sk-or-...",
-    "model": "anthropic/claude-3.5-sonnet",
+    "model": "<model-id>",
     "freeTierOnly": false,
     "timeoutMs": 60000
   }
 }`}</CodeBlock>
       <P>
-        Set <Code>freeTierOnly: true</Code> to restrict the model picker to $0-cost models.
+        Set <Code>freeTierOnly: true</Code> to restrict the model picker to zero-cost models.
       </P>
 
       <H2 id="ollama">Ollama (local)</H2>
@@ -108,8 +153,7 @@ curl -fsSL https://ollama.com/install.sh | sh
 
       <H3>2. Pull a model and start the server</H3>
       <CodeBlock lang="bash">{`ollama serve &              # runs on http://127.0.0.1:11434
-ollama pull llama3.1:8b     # ~4.7 GB
-ollama pull qwen2.5-coder:7b   # coding-tuned alternative`}</CodeBlock>
+ollama pull <model-id>      # browse models at https://ollama.com/library`}</CodeBlock>
 
       <H3>3. Connect</H3>
       <CodeBlock lang="bash">{`arpcode
@@ -123,7 +167,7 @@ arpcode`}</CodeBlock>
   "defaultProvider": "ollama",
   "ollama": {
     "host": "http://127.0.0.1:11434",
-    "model": "qwen2.5-coder:7b"
+    "model": "<model-id>"
   }
 }`}</CodeBlock>
 
@@ -133,7 +177,16 @@ arpcode`}</CodeBlock>
 
       <H2 id="groq">Groq</H2>
       <P>
-        <strong>Best for:</strong> ultra-fast inference (sub-second first token).
+        <strong>Best for:</strong> low-latency inference. Check current tier quotas in the{" "}
+        <a
+          className="text-primary underline-offset-4 hover:underline"
+          href="https://console.groq.com/docs/rate-limits"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Groq rate limits docs
+        </a>
+        .
       </P>
 
       <H3>1. Get a key</H3>
@@ -161,13 +214,23 @@ arpcode
   "defaultProvider": "groq",
   "groq": {
     "apiKey": "gsk_...",
-    "model": "llama-3.1-70b-versatile"
+    "model": "<model-id>"
   }
 }`}</CodeBlock>
 
       <H2 id="gemini">Gemini</H2>
       <P>
-        <strong>Best for:</strong> long-context tasks (up to 1M tokens) and the daily free quota.
+        <strong>Best for:</strong> long-context tasks and Google AI Studio free-tier access. Check
+        current quotas on the{" "}
+        <a
+          className="text-primary underline-offset-4 hover:underline"
+          href="https://ai.google.dev/gemini-api/docs/rate-limits"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Gemini API rate limits page
+        </a>
+        .
       </P>
 
       <H3>1. Get a key</H3>
@@ -195,7 +258,7 @@ arpcode
   "defaultProvider": "gemini",
   "gemini": {
     "apiKey": "...",
-    "model": "gemini-1.5-pro"
+    "model": "<model-id>"
   }
 }`}</CodeBlock>
 

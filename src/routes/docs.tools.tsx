@@ -14,7 +14,7 @@ export const Route = createFileRoute("/docs/tools")({
     <DocPage
       eyebrow="docs / tools"
       title="Tooling Reference"
-      lead="Six tools the LLM can call. Each one runs through path-safety checks; destructive operations require confirmation."
+      lead="Six tools the LLM can call. File tools are path-restricted to the project root, while run_command is confirmation-gated and executes in your user shell."
     >
       <H2 id="format">Tool call format</H2>
       <CodeBlock lang="text">{`[tool_name] {"arg":"value","arg2":42}`}</CodeBlock>
@@ -164,31 +164,35 @@ export const Route = createFileRoute("/docs/tools")({
         </li>
       </ul>
       <Callout kind="warn">
-        With <Code>confirmDestructive: true</Code> (default), <strong>every</strong>{" "}
-        <Code>run_command</Code> call prompts you with the exact command before executing. You can
-        approve once or for the whole session.
+        <Code>run_command</Code> is <strong>not OS-sandboxed</strong> — it executes in your shell
+        and can access anything your user account can. With <Code>confirmDestructive: true</Code>{" "}
+        (default), <strong>every</strong> <Code>run_command</Code> call prompts you with the exact
+        command before executing. You can approve once or for the whole session.
       </Callout>
 
-      <H2 id="safety">Safety and path rules</H2>
+      <H2 id="safety">Path restrictions and confirmation gating</H2>
       <ul className="list-disc pl-6 text-muted-foreground space-y-1.5">
         <li>
-          <strong>Path traversal blocked</strong> — every <Code>path</Code> input is resolved with{" "}
+          <strong>File tools are path-restricted</strong> — every <Code>path</Code> input in{" "}
+          <Code>read_file</Code>, <Code>write_file</Code>, <Code>edit_file</Code>,{" "}
+          <Code>search_files</Code>, and <Code>list_dir</Code> is resolved with{" "}
           <Code>path.resolve(projectRoot, input)</Code> and rejected if the result escapes the
           project root.
         </li>
         <li>
-          <strong>Symlink escape blocked</strong> — symlinks are followed and re-checked against the
-          root.
+          <strong>Symlink escape blocked</strong> — symlinks in file tools are followed and
+          re-checked against the project root.
+        </li>
+        <li>
+          <strong>Shell access is user-scoped</strong> — <Code>run_command</Code> is
+          confirmation-gated rather than OS-sandboxed; any approved command runs with the full
+          permissions of your current shell.
         </li>
         <li>
           <strong>Read cap</strong> — 50&nbsp;KB per <Code>read_file</Code> call.
         </li>
         <li>
           <strong>Output cap</strong> — 10K chars per tool result (truncation noted in output).
-        </li>
-        <li>
-          <strong>Shell gating</strong> — <Code>run_command</Code> requires explicit confirmation
-          when <Code>confirmDestructive</Code> is on.
         </li>
         <li>
           <strong>.gitignore respected</strong> — <Code>search_files</Code> and{" "}
@@ -199,8 +203,7 @@ export const Route = createFileRoute("/docs/tools")({
           from search and list output by default.
         </li>
         <li>
-          <strong>No network tool</strong> — there is no built-in tool that performs arbitrary HTTP
-          requests.
+          <strong>No built-in HTTP tool</strong> — ARPCODE has no dedicated network-fetch tool.
         </li>
       </ul>
 

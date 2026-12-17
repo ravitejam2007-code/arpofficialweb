@@ -21,12 +21,12 @@ export const Route = createFileRoute("/docs/config")({
   "defaultProvider": "openrouter",
   "openrouter": {
     "apiKey": "sk-or-…",
-    "model": "anthropic/claude-3.5-sonnet",
+    "model": "<model-id>",
     "timeoutMs": 60000
   },
   "ollama": {
     "host": "http://127.0.0.1:11434",
-    "model": "llama3.1:8b"
+    "model": "<model-id>"
   },
   "onboarded": true,
   "theme": "dark",

@@ -44,7 +44,7 @@ const providers = [
   {
     name: "OpenRouter",
     tag: "Primary · Free models",
-    desc: "Aggregated access to 100+ models with free-tier filtering.",
+    desc: "Aggregated access across models with free-tier filtering.",
     hash: "openrouter",
   },
   {
@@ -56,13 +56,13 @@ const providers = [
   {
     name: "Groq",
     tag: "Cloud · Ultra-fast",
-    desc: "Lightning-fast inference on the free tier.",
+    desc: "Low-latency inference with a free tier.",
     hash: "groq",
   },
   {
     name: "Gemini",
-    tag: "Cloud · 1500/day free",
-    desc: "Google's frontier models with a generous free quota.",
+    tag: "Cloud · Free tier",
+    desc: "Google's Gemini models — check Google AI Studio for current free-tier limits.",
     hash: "gemini",
   },
 ] as const;
@@ -181,7 +181,7 @@ function LandingPage() {
                   <span className="text-muted-foreground">v1.0.1</span>
                 </div>
                 <div className="text-[11px]">
-                  Provider: openrouter · Model: claude-sonnet · Mode: PLAN
+                  Provider: openrouter · Model: &lt;model-id&gt; · Mode: PLAN
                 </div>
               </div>
               <div className="mt-4">
@@ -417,11 +417,17 @@ function LandingPage() {
             <h2 className="mt-2 font-mono text-3xl sm:text-4xl font-bold">
               Six tools.
               <br />
-              Sandbox enforced.
+              Path-restricted files.
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Every file operation runs through path-traversal protection. Every shell command
-              requires confirmation. Read 50KB max. Output truncated at 10K. No surprises.
+              File tools (<code className="text-foreground">read_file</code>,{" "}
+              <code className="text-foreground">write_file</code>,{" "}
+              <code className="text-foreground">edit_file</code>,{" "}
+              <code className="text-foreground">search_files</code>,{" "}
+              <code className="text-foreground">list_dir</code>) are path-restricted to your project
+              root. <code className="text-foreground">run_command</code> is confirmation-gated and
+              executes with your user shell&apos;s access. Reads cap at 50KB and tool output
+              truncates at 10K chars.
             </p>
           </div>
           <div className="min-w-0 grid gap-2 sm:grid-cols-2">
@@ -437,7 +443,7 @@ function LandingPage() {
                 </span>
                 <span className="min-w-0 truncate text-foreground">{t}</span>
                 <span className="ml-auto shrink-0 text-[11px] text-muted-foreground">
-                  {t.startsWith("run") ? "guarded" : "safe"}
+                  {t.startsWith("run") ? "confirm-gated" : "path-scoped"}
                 </span>
               </Link>
             ))}

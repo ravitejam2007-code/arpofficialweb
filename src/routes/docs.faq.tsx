@@ -38,7 +38,7 @@ export const Route = createFileRoute("/docs/faq")({
                 name: "Is it safe to let ARPCODE run shell commands?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "By default every run_command call prompts you with the exact command before executing. Path traversal is blocked, output is capped, and no network tool is built in.",
+                  text: "By default every run_command call prompts you with the exact command before executing. File tools are path-restricted to the project root, output is capped, and approved shell commands run with your user shell's permissions.",
                 },
               },
               {
@@ -101,19 +101,21 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
       </ul>
 
       <H2 id="security">What's the security model for command execution?</H2>
-      <P>Three layers of protection for any tool the LLM calls:</P>
+      <P>Three layers of control for any tool the LLM calls:</P>
       <ol className="list-decimal pl-6 text-muted-foreground space-y-1.5">
         <li>
-          <strong className="text-foreground">Path sandboxing.</strong> Every <Code>path</Code>{" "}
-          input is resolved with <Code>path.resolve(projectRoot, input)</Code> and rejected if the
-          result escapes the project root — including via symlink. Files outside <Code>cwd</Code>{" "}
-          are unreachable.
+          <strong className="text-foreground">Path-restricted file tools.</strong> Every{" "}
+          <Code>path</Code> input in <Code>read_file</Code>, <Code>write_file</Code>,{" "}
+          <Code>edit_file</Code>, <Code>search_files</Code>, and <Code>list_dir</Code> is resolved
+          with <Code>path.resolve(projectRoot, input)</Code> and rejected if the result escapes the
+          project root — including via symlink.
         </li>
         <li>
-          <strong className="text-foreground">Confirmation gating.</strong> With{" "}
-          <Code>confirmDestructive: true</Code> (default), <Code>write_file</Code>,{" "}
+          <strong className="text-foreground">Confirmation-gated shell commands.</strong>{" "}
+          <Code>run_command</Code> is not OS-sandboxed and can access anything your user shell can.
+          With <Code>confirmDestructive: true</Code> (default), <Code>write_file</Code>,{" "}
           <Code>edit_file</Code>, and every <Code>run_command</Code> show a diff or the literal
-          command and wait for <Code>y</Code> before touching anything.
+          command and wait for <Code>y</Code> before executing.
         </li>
         <li>
           <strong className="text-foreground">Capped surface area.</strong> Reads cap at 50&nbsp;KB,
@@ -163,30 +165,92 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
         </li>
         <li>
           <strong>OpenRouter</strong> — pay-per-token; the <Code>freeTierOnly</Code> config flag
-          restricts you to $0 models.
+          restricts you to{" "}
+          <a
+            className="text-primary underline-offset-4 hover:underline"
+            href="https://openrouter.ai/models?max_price=0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            free-tier models
+          </a>
+          .
         </li>
         <li>
-          <strong>Groq</strong> — generous free tier, paid above it.
+          <strong>Groq</strong> — free tier available; check{" "}
+          <a
+            className="text-primary underline-offset-4 hover:underline"
+            href="https://console.groq.com/docs/rate-limits"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Groq rate limits
+          </a>
+          .
         </li>
         <li>
-          <strong>Gemini</strong> — 1500 requests/day on the free key.
+          <strong>Gemini</strong> — free tier available; check{" "}
+          <a
+            className="text-primary underline-offset-4 hover:underline"
+            href="https://ai.google.dev/gemini-api/docs/rate-limits"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Gemini rate limits
+          </a>
+          .
         </li>
       </ul>
 
       <H2 id="models">Which model should I pick?</H2>
       <ul className="list-disc pl-6 text-muted-foreground space-y-1">
         <li>
-          <strong>Best results, paid:</strong> <Code>anthropic/claude-3.5-sonnet</Code> via
-          OpenRouter.
+          <strong>Best coding quality (cloud):</strong> pick a current frontier coding model in{" "}
+          <a
+            className="text-primary underline-offset-4 hover:underline"
+            href="https://openrouter.ai/models"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            OpenRouter&apos;s model catalog
+          </a>
+          .
         </li>
         <li>
-          <strong>Fastest, free:</strong> <Code>llama-3.1-70b-versatile</Code> on Groq.
+          <strong>Fastest cloud inference:</strong> choose a current model from{" "}
+          <a
+            className="text-primary underline-offset-4 hover:underline"
+            href="https://console.groq.com/docs/models"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Groq&apos;s model list
+          </a>
+          .
         </li>
         <li>
-          <strong>Local, private:</strong> <Code>qwen2.5-coder:7b</Code> on Ollama.
+          <strong>Local &amp; private:</strong> pull a coding model from the{" "}
+          <a
+            className="text-primary underline-offset-4 hover:underline"
+            href="https://ollama.com/library"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ollama library
+          </a>
+          .
         </li>
         <li>
-          <strong>Long context:</strong> <Code>gemini-1.5-pro</Code> (1M tokens).
+          <strong>Long context:</strong> choose a current Gemini model from{" "}
+          <a
+            className="text-primary underline-offset-4 hover:underline"
+            href="https://ai.google.dev/gemini-api/docs/models"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google AI&apos;s model catalog
+          </a>
+          .
         </li>
       </ul>
 

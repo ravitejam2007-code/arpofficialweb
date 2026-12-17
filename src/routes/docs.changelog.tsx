@@ -45,8 +45,8 @@ function ChangelogPage() {
           <Code>Tab</Code> switching.
         </li>
         <li>
-          Six sandboxed built-in tools and <Code>/init</Code> codebase analysis generating{" "}
-          <Code>AGENTS.md</Code>.
+          Six built-in tools (path-restricted file ops and confirmation-gated shell) and{" "}
+          <Code>/init</Code> codebase analysis generating <Code>AGENTS.md</Code>.
         </li>
         <li>Automatic provider fallback chain across OpenRouter, Ollama, Groq, and Gemini.</li>
       </ul>
