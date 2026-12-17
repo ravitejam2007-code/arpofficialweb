@@ -12,7 +12,14 @@ export function SiteHeader() {
           to="/"
           className="flex shrink-0 items-center gap-2 font-mono text-sm font-semibold tracking-tight whitespace-nowrap"
         >
-          <span className="text-primary">▍</span>
+          <img
+            src="/logo.svg"
+            alt=""
+            aria-hidden="true"
+            width={24}
+            height={24}
+            className="size-6 shrink-0"
+          />
           <span>
             arp<span className="text-primary">code</span>
           </span>

@@ -7,7 +7,17 @@ export function SiteFooter() {
         <div className="grid gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 text-sm font-semibold">
-              <span className="text-primary">▍</span> arp<span className="text-primary">code</span>
+              <img
+                src="/logo.svg"
+                alt=""
+                aria-hidden="true"
+                width={20}
+                height={20}
+                className="size-5 shrink-0"
+              />
+              <span>
+                arp<span className="text-primary">code</span>
+              </span>
             </div>
             <p className="mt-3 max-w-sm text-muted-foreground leading-relaxed">
               Open-source terminal AI coding assistant. React + Ink. MIT licensed. Built for
