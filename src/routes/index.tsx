@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TerminalWindow, Prompt } from "@/components/Terminal";
+import { DemoShowcase } from "@/components/DemoShowcase";
 import { CopyButton } from "@/components/CopyButton";
 import { buildPageHead } from "@/lib/seo";
 import { GITHUB_REPO_URL, NPM_PACKAGE_URL, OG_IMAGE_URL, SITE_URL } from "@/lib/site";
@@ -107,6 +108,39 @@ const features = [
 ];
 
 const tools = ["read_file", "write_file", "edit_file", "search_files", "list_dir", "run_command"];
+
+const comparisonRows = [
+  {
+    feature: "Local-first (offline models)",
+    arpcode: "Yes — native Ollama integration",
+    cloudCli: "Usually cloud-only",
+    ideExt: "Depends on extension",
+  },
+  {
+    feature: "Free-tier providers",
+    arpcode: "OpenRouter, Ollama, Groq, Gemini",
+    cloudCli: "Typically single paid plan",
+    ideExt: "Often metered or paid",
+  },
+  {
+    feature: "Open source",
+    arpcode: "Yes (MIT license)",
+    cloudCli: "Often closed source",
+    ideExt: "Mixed",
+  },
+  {
+    feature: "Telemetry",
+    arpcode: "None — zero tracking",
+    cloudCli: "Usually opt-out or required",
+    ideExt: "Varies by vendor",
+  },
+  {
+    feature: "Terminal-native TUI",
+    arpcode: "Yes (React + Ink)",
+    cloudCli: "Yes",
+    ideExt: "No (requires IDE)",
+  },
+] as const;
 
 const sectionMotion = {
   initial: { opacity: 0, y: 16 },
@@ -447,6 +481,72 @@ function LandingPage() {
                 </span>
               </Link>
             ))}
+          </div>
+        </motion.div>
+      </section>
+
+      {/* DEMO & COMPARISON */}
+      <section id="demo" className="scroll-mt-20 border-b border-border">
+        <motion.div
+          {...sectionMotion}
+          className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16 space-y-14"
+        >
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:items-center">
+            <div className="min-w-0">
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">/demo</p>
+              <h2 className="mt-2 font-mono text-3xl sm:text-4xl font-bold">
+                See the workflow end to end.
+              </h2>
+              <p className="mt-4 text-muted-foreground">
+                Step through <code className="text-foreground">/init</code> indexing,{" "}
+                <strong className="text-foreground">PLAN</strong> review, and confirmation-gated{" "}
+                <strong className="text-foreground">BUILD</strong> execution — or attach an
+                asciinema <code className="text-foreground">.cast</code> or{" "}
+                <code className="text-foreground">.gif</code> recording directly to{" "}
+                <code className="text-foreground">DemoShowcase</code>.
+              </p>
+            </div>
+            <DemoShowcase />
+          </div>
+
+          <div className="min-w-0">
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">/compare</p>
+            <h2 className="mt-2 font-mono text-2xl sm:text-3xl font-bold">How ARPCODE compares.</h2>
+            <div className="mt-6 overflow-x-auto border border-border">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-card font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 border-b border-border">
+                      Capability
+                    </th>
+                    <th scope="col" className="px-4 py-3 border-b border-border text-primary">
+                      ARPCODE
+                    </th>
+                    <th scope="col" className="px-4 py-3 border-b border-border">
+                      Cloud-only CLI tools
+                    </th>
+                    <th scope="col" className="px-4 py-3 border-b border-border">
+                      IDE AI extensions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparisonRows.map((row) => (
+                    <tr key={row.feature} className="border-b border-border last:border-0">
+                      <th
+                        scope="row"
+                        className="px-4 py-3 font-mono text-xs font-semibold text-foreground"
+                      >
+                        {row.feature}
+                      </th>
+                      <td className="px-4 py-3 text-foreground">{row.arpcode}</td>
+                      <td className="px-4 py-3 text-muted-foreground">{row.cloudCli}</td>
+                      <td className="px-4 py-3 text-muted-foreground">{row.ideExt}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </motion.div>
       </section>
