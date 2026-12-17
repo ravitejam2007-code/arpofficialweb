@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { GITHUB_REPO_URL, NPM_PACKAGE_URL } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -64,7 +65,7 @@ export function SiteFooter() {
             <ul className="space-y-1.5 text-muted-foreground">
               <li>
                 <a
-                  href="https://github.com/ravitejam2007-code"
+                  href={GITHUB_REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-primary transition-colors"
@@ -74,7 +75,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <a
-                  href="https://www.npmjs.com/package/arp-code"
+                  href={NPM_PACKAGE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-primary transition-colors"

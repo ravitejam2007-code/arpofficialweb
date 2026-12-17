@@ -9,25 +9,25 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as DocsRouteImport } from './routes/docs'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DocsRouteImport } from './routes/docs'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
-import { Route as DocsToolsRouteImport } from './routes/docs.tools'
-import { Route as DocsProvidersRouteImport } from './routes/docs.providers'
-import { Route as DocsInstallRouteImport } from './routes/docs.install'
-import { Route as DocsFaqRouteImport } from './routes/docs.faq'
-import { Route as DocsConfigRouteImport } from './routes/docs.config'
-import { Route as DocsCommandsRouteImport } from './routes/docs.commands'
 import { Route as DocsChangelogRouteImport } from './routes/docs.changelog'
+import { Route as DocsCommandsRouteImport } from './routes/docs.commands'
+import { Route as DocsConfigRouteImport } from './routes/docs.config'
+import { Route as DocsFaqRouteImport } from './routes/docs.faq'
+import { Route as DocsInstallRouteImport } from './routes/docs.install'
+import { Route as DocsProvidersRouteImport } from './routes/docs.providers'
+import { Route as DocsToolsRouteImport } from './routes/docs.tools'
 
-const DocsRoute = DocsRouteImport.update({
-  id: '/docs',
-  path: '/docs',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsRoute = DocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsIndexRoute = DocsIndexRouteImport.update({
@@ -35,29 +35,9 @@ const DocsIndexRoute = DocsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DocsRoute,
 } as any)
-const DocsToolsRoute = DocsToolsRouteImport.update({
-  id: '/tools',
-  path: '/tools',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsProvidersRoute = DocsProvidersRouteImport.update({
-  id: '/providers',
-  path: '/providers',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsInstallRoute = DocsInstallRouteImport.update({
-  id: '/install',
-  path: '/install',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsFaqRoute = DocsFaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsConfigRoute = DocsConfigRouteImport.update({
-  id: '/config',
-  path: '/config',
+const DocsChangelogRoute = DocsChangelogRouteImport.update({
+  id: '/changelog',
+  path: '/changelog',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsCommandsRoute = DocsCommandsRouteImport.update({
@@ -65,9 +45,29 @@ const DocsCommandsRoute = DocsCommandsRouteImport.update({
   path: '/commands',
   getParentRoute: () => DocsRoute,
 } as any)
-const DocsChangelogRoute = DocsChangelogRouteImport.update({
-  id: '/changelog',
-  path: '/changelog',
+const DocsConfigRoute = DocsConfigRouteImport.update({
+  id: '/config',
+  path: '/config',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsFaqRoute = DocsFaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsInstallRoute = DocsInstallRouteImport.update({
+  id: '/install',
+  path: '/install',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsProvidersRoute = DocsProvidersRouteImport.update({
+  id: '/providers',
+  path: '/providers',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsToolsRoute = DocsToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
   getParentRoute: () => DocsRoute,
 } as any)
 
@@ -152,18 +152,18 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/docs': {
-      id: '/docs'
-      path: '/docs'
-      fullPath: '/docs'
-      preLoaderRoute: typeof DocsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/': {
@@ -173,39 +173,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsIndexRouteImport
       parentRoute: typeof DocsRoute
     }
-    '/docs/tools': {
-      id: '/docs/tools'
-      path: '/tools'
-      fullPath: '/docs/tools'
-      preLoaderRoute: typeof DocsToolsRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/providers': {
-      id: '/docs/providers'
-      path: '/providers'
-      fullPath: '/docs/providers'
-      preLoaderRoute: typeof DocsProvidersRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/install': {
-      id: '/docs/install'
-      path: '/install'
-      fullPath: '/docs/install'
-      preLoaderRoute: typeof DocsInstallRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/faq': {
-      id: '/docs/faq'
-      path: '/faq'
-      fullPath: '/docs/faq'
-      preLoaderRoute: typeof DocsFaqRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/config': {
-      id: '/docs/config'
-      path: '/config'
-      fullPath: '/docs/config'
-      preLoaderRoute: typeof DocsConfigRouteImport
+    '/docs/changelog': {
+      id: '/docs/changelog'
+      path: '/changelog'
+      fullPath: '/docs/changelog'
+      preLoaderRoute: typeof DocsChangelogRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/commands': {
@@ -215,11 +187,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsCommandsRouteImport
       parentRoute: typeof DocsRoute
     }
-    '/docs/changelog': {
-      id: '/docs/changelog'
-      path: '/changelog'
-      fullPath: '/docs/changelog'
-      preLoaderRoute: typeof DocsChangelogRouteImport
+    '/docs/config': {
+      id: '/docs/config'
+      path: '/config'
+      fullPath: '/docs/config'
+      preLoaderRoute: typeof DocsConfigRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/faq': {
+      id: '/docs/faq'
+      path: '/faq'
+      fullPath: '/docs/faq'
+      preLoaderRoute: typeof DocsFaqRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/install': {
+      id: '/docs/install'
+      path: '/install'
+      fullPath: '/docs/install'
+      preLoaderRoute: typeof DocsInstallRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/providers': {
+      id: '/docs/providers'
+      path: '/providers'
+      fullPath: '/docs/providers'
+      preLoaderRoute: typeof DocsProvidersRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/tools': {
+      id: '/docs/tools'
+      path: '/tools'
+      fullPath: '/docs/tools'
+      preLoaderRoute: typeof DocsToolsRouteImport
       parentRoute: typeof DocsRoute
     }
   }

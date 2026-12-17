@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { GITHUB_REPO_URL, NPM_PACKAGE_URL } from "@/lib/site";
 
 const navLinkBase = "px-2 sm:px-3 py-1.5 whitespace-nowrap transition-colors";
 const navLinkInactive = "text-muted-foreground hover:text-foreground";
@@ -47,7 +48,7 @@ export function SiteHeader() {
             docs
           </Link>
           <a
-            href="https://github.com/ravitejam2007-code"
+            href={GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
             className={`${navLinkBase} ${navLinkInactive}`}
@@ -61,7 +62,7 @@ export function SiteHeader() {
             install
           </Link>
           <a
-            href="https://www.npmjs.com/package/arp-code"
+            href={NPM_PACKAGE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:inline-flex ml-1 border border-primary px-3 py-1.5 text-primary hover:bg-primary hover:text-primary-foreground transition-colors whitespace-nowrap shrink-0"

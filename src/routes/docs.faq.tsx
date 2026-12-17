@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { DocPage, H2, H3, P, Code, CodeBlock, Callout } from "@/components/Doc";
 import { buildPageHead } from "@/lib/seo";
+import { GITHUB_REPO_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/docs/faq")({
   head: () =>
@@ -202,7 +203,7 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
         File issues and PRs on the{" "}
         <a
           className="text-primary underline-offset-4 hover:underline"
-          href="https://github.com/ravitejam2007-code"
+          href={GITHUB_REPO_URL}
           target="_blank"
           rel="noopener noreferrer"
         >

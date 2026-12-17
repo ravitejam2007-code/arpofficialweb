@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { DocPage, H2, P, Code, CodeBlock } from "@/components/Doc";
 import { buildPageHead } from "@/lib/seo";
+import { GITHUB_REPO_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/docs/")({
   head: () =>
@@ -73,7 +74,7 @@ cd ~/projects/myapp && arpcode
       <P>
         File issues on{" "}
         <a
-          href="https://github.com/ravitejam2007-code"
+          href={GITHUB_REPO_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="text-primary underline-offset-4 hover:underline"

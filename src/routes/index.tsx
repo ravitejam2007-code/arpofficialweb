@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { TerminalWindow, Prompt } from "@/components/Terminal";
 import { CopyButton } from "@/components/CopyButton";
 import { buildPageHead } from "@/lib/seo";
+import { GITHUB_REPO_URL, NPM_PACKAGE_URL, OG_IMAGE_URL, SITE_URL } from "@/lib/site";
 import { motion } from "motion/react";
 
 export const Route = createFileRoute("/")({
@@ -25,7 +26,10 @@ export const Route = createFileRoute("/")({
             softwareVersion: "1.0.1",
             applicationCategory: "DeveloperApplication",
             operatingSystem: "macOS, Linux, Windows",
-            url: "https://www.npmjs.com/package/arp-code",
+            url: `${SITE_URL}/`,
+            image: OG_IMAGE_URL,
+            codeRepository: GITHUB_REPO_URL,
+            downloadUrl: NPM_PACKAGE_URL,
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
             description: "Open-source terminal AI coding assistant built with React + Ink.",
             license: "https://opensource.org/licenses/MIT",
