@@ -33,7 +33,7 @@ function DocsIndex() {
       <P>
         These docs cover installation, configuring providers, the slash-command reference, the
         built-in tool system, and the configuration schema. If you're new, start with{" "}
-        <Link to="/docs/install" className="text-primary underline-offset-4 hover:underline">
+        <Link to="/docs/install" className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary">
           Install
         </Link>
         .
@@ -78,7 +78,7 @@ cd ~/projects/myapp && arpcode
           href={GITHUB_REPO_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-primary underline-offset-4 hover:underline"
+          className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
         >
           GitHub
         </a>{" "}

@@ -39,7 +39,10 @@ function SecurityPage() {
       <Callout>
         OS keychain storage (macOS Keychain, Windows Credential Manager, Linux{" "}
         <Code>libsecret</Code>) is <strong>not</strong> shipped in v1.0.1 and remains on the{" "}
-        <Link to="/docs/changelog" className="text-primary underline-offset-4 hover:underline">
+        <Link
+          to="/docs/changelog"
+          className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
+        >
           v1.2 roadmap
         </Link>
         . If you do not want keys stored in JSON on disk, export them as environment variables in
@@ -93,7 +96,7 @@ function SecurityPage() {
         <Link
           to="/docs/providers"
           hash="ollama"
-          className="text-primary underline-offset-4 hover:underline"
+          className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
         >
           Ollama
         </Link>

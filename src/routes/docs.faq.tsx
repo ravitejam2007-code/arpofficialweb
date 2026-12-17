@@ -148,7 +148,7 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
         Yes — via <Code>ollama</Code> as the default provider. Once a model is pulled, ARPCODE works
         with no internet at all. See{" "}
         <Link
-          className="text-primary underline-offset-4 hover:underline"
+          className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
           to="/docs/providers"
           hash="ollama"
         >
@@ -167,7 +167,7 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
           <strong>OpenRouter</strong> — pay-per-token; the <Code>freeTierOnly</Code> config flag
           restricts you to{" "}
           <a
-            className="text-primary underline-offset-4 hover:underline"
+            className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
             href="https://openrouter.ai/models?max_price=0"
             target="_blank"
             rel="noopener noreferrer"
@@ -179,7 +179,7 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
         <li>
           <strong>Groq</strong> — free tier available; check{" "}
           <a
-            className="text-primary underline-offset-4 hover:underline"
+            className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
             href="https://console.groq.com/docs/rate-limits"
             target="_blank"
             rel="noopener noreferrer"
@@ -191,7 +191,7 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
         <li>
           <strong>Gemini</strong> — free tier available; check{" "}
           <a
-            className="text-primary underline-offset-4 hover:underline"
+            className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
             href="https://ai.google.dev/gemini-api/docs/rate-limits"
             target="_blank"
             rel="noopener noreferrer"
@@ -207,7 +207,7 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
         <li>
           <strong>Best coding quality (cloud):</strong> pick a current frontier coding model in{" "}
           <a
-            className="text-primary underline-offset-4 hover:underline"
+            className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
             href="https://openrouter.ai/models"
             target="_blank"
             rel="noopener noreferrer"
@@ -219,7 +219,7 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
         <li>
           <strong>Fastest cloud inference:</strong> choose a current model from{" "}
           <a
-            className="text-primary underline-offset-4 hover:underline"
+            className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
             href="https://console.groq.com/docs/models"
             target="_blank"
             rel="noopener noreferrer"
@@ -231,7 +231,7 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
         <li>
           <strong>Local &amp; private:</strong> pull a coding model from the{" "}
           <a
-            className="text-primary underline-offset-4 hover:underline"
+            className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
             href="https://ollama.com/library"
             target="_blank"
             rel="noopener noreferrer"
@@ -243,7 +243,7 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
         <li>
           <strong>Long context:</strong> choose a current Gemini model from{" "}
           <a
-            className="text-primary underline-offset-4 hover:underline"
+            className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
             href="https://ai.google.dev/gemini-api/docs/models"
             target="_blank"
             rel="noopener noreferrer"
@@ -266,7 +266,7 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
       <P>
         File issues and PRs on the{" "}
         <a
-          className="text-primary underline-offset-4 hover:underline"
+          className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
           href={GITHUB_REPO_URL}
           target="_blank"
           rel="noopener noreferrer"

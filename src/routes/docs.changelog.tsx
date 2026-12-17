@@ -58,7 +58,10 @@ function ChangelogPage() {
           <strong className="text-foreground">v1.1</strong> — Git checkpoint commands{" "}
           <Code>/undo</Code>, <Code>/redo</Code>, <Code>/diff</Code>, and <Code>/mcps</Code> server
           management (see{" "}
-          <Link to="/docs/commands" className="text-primary underline-offset-4 hover:underline">
+          <Link
+            to="/docs/commands"
+            className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
+          >
             Slash Commands
           </Link>
           ).

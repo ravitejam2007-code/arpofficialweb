@@ -26,54 +26,75 @@ export function SiteFooter() {
             </p>
           </div>
           <div>
-            <div className="text-foreground mb-3">docs</div>
-            <ul className="space-y-1.5 text-muted-foreground">
+            <div className="text-foreground mb-2">docs</div>
+            <ul className="space-y-0.5 text-muted-foreground">
               <li>
-                <Link to="/docs/install" className="hover:text-primary transition-colors">
+                <Link
+                  to="/docs/install"
+                  className="inline-block py-1 hover:text-primary transition-colors"
+                >
                   install
                 </Link>
               </li>
               <li>
-                <Link to="/docs/providers" className="hover:text-primary transition-colors">
+                <Link
+                  to="/docs/providers"
+                  className="inline-block py-1 hover:text-primary transition-colors"
+                >
                   providers
                 </Link>
               </li>
               <li>
-                <Link to="/docs/commands" className="hover:text-primary transition-colors">
+                <Link
+                  to="/docs/commands"
+                  className="inline-block py-1 hover:text-primary transition-colors"
+                >
                   commands
                 </Link>
               </li>
               <li>
-                <Link to="/docs/tools" className="hover:text-primary transition-colors">
+                <Link
+                  to="/docs/tools"
+                  className="inline-block py-1 hover:text-primary transition-colors"
+                >
                   tools
                 </Link>
               </li>
               <li>
-                <Link to="/docs/config" className="hover:text-primary transition-colors">
+                <Link
+                  to="/docs/config"
+                  className="inline-block py-1 hover:text-primary transition-colors"
+                >
                   config
                 </Link>
               </li>
               <li>
-                <Link to="/docs/security" className="hover:text-primary transition-colors">
+                <Link
+                  to="/docs/security"
+                  className="inline-block py-1 hover:text-primary transition-colors"
+                >
                   security
                 </Link>
               </li>
               <li>
-                <Link to="/docs/faq" className="hover:text-primary transition-colors">
+                <Link
+                  to="/docs/faq"
+                  className="inline-block py-1 hover:text-primary transition-colors"
+                >
                   faq
                 </Link>
               </li>
             </ul>
           </div>
           <div>
-            <div className="text-foreground mb-3">project</div>
-            <ul className="space-y-1.5 text-muted-foreground">
+            <div className="text-foreground mb-2">project</div>
+            <ul className="space-y-0.5 text-muted-foreground">
               <li>
                 <a
                   href={GITHUB_REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-primary transition-colors"
+                  className="inline-block py-1 hover:text-primary transition-colors"
                 >
                   GitHub
                 </a>
@@ -83,13 +104,16 @@ export function SiteFooter() {
                   href={NPM_PACKAGE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-primary transition-colors"
+                  className="inline-block py-1 hover:text-primary transition-colors"
                 >
                   npm
                 </a>
               </li>
               <li>
-                <Link to="/docs/changelog" className="hover:text-primary transition-colors">
+                <Link
+                  to="/docs/changelog"
+                  className="inline-block py-1 hover:text-primary transition-colors"
+                >
                   Changelog
                 </Link>
               </li>
@@ -98,7 +122,7 @@ export function SiteFooter() {
                   href="https://opensource.org/licenses/MIT"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-primary transition-colors"
+                  className="inline-block py-1 hover:text-primary transition-colors"
                 >
                   License (MIT)
                 </a>

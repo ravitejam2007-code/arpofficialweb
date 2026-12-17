@@ -23,7 +23,7 @@ export const Route = createFileRoute("/docs/providers")({
             <Code>openrouter</Code>,
             "Cloud aggregator",
             <a
-              className="text-primary underline-offset-4 hover:underline"
+              className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
               href="https://openrouter.ai/docs/api/reference/limits"
               target="_blank"
               rel="noopener noreferrer"
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/docs/providers")({
             <Code>groq</Code>,
             "Cloud",
             <a
-              className="text-primary underline-offset-4 hover:underline"
+              className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
               href="https://console.groq.com/docs/rate-limits"
               target="_blank"
               rel="noopener noreferrer"
@@ -58,7 +58,7 @@ export const Route = createFileRoute("/docs/providers")({
             <Code>gemini</Code>,
             "Cloud",
             <a
-              className="text-primary underline-offset-4 hover:underline"
+              className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
               href="https://ai.google.dev/gemini-api/docs/rate-limits"
               target="_blank"
               rel="noopener noreferrer"
@@ -81,7 +81,7 @@ export const Route = createFileRoute("/docs/providers")({
         <strong>Best for:</strong> trying many models without separate accounts, or staying on the
         free tier. See{" "}
         <a
-          className="text-primary underline-offset-4 hover:underline"
+          className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
           href="https://openrouter.ai/models?max_price=0"
           target="_blank"
           rel="noopener noreferrer"
@@ -90,7 +90,7 @@ export const Route = createFileRoute("/docs/providers")({
         </a>{" "}
         and{" "}
         <a
-          className="text-primary underline-offset-4 hover:underline"
+          className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
           href="https://openrouter.ai/docs/api/reference/limits"
           target="_blank"
           rel="noopener noreferrer"
@@ -104,7 +104,7 @@ export const Route = createFileRoute("/docs/providers")({
       <P>
         Sign up at{" "}
         <a
-          className="text-primary underline-offset-4 hover:underline"
+          className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
           href="https://openrouter.ai/keys"
           target="_blank"
           rel="noopener noreferrer"
@@ -179,7 +179,7 @@ arpcode`}</CodeBlock>
       <P>
         <strong>Best for:</strong> low-latency inference. Check current tier quotas in the{" "}
         <a
-          className="text-primary underline-offset-4 hover:underline"
+          className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
           href="https://console.groq.com/docs/rate-limits"
           target="_blank"
           rel="noopener noreferrer"
@@ -193,7 +193,7 @@ arpcode`}</CodeBlock>
       <P>
         Sign in at{" "}
         <a
-          className="text-primary underline-offset-4 hover:underline"
+          className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
           href="https://console.groq.com/keys"
           target="_blank"
           rel="noopener noreferrer"
@@ -223,7 +223,7 @@ arpcode
         <strong>Best for:</strong> long-context tasks and Google AI Studio free-tier access. Check
         current quotas on the{" "}
         <a
-          className="text-primary underline-offset-4 hover:underline"
+          className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
           href="https://ai.google.dev/gemini-api/docs/rate-limits"
           target="_blank"
           rel="noopener noreferrer"
@@ -237,7 +237,7 @@ arpcode
       <P>
         Visit{" "}
         <a
-          className="text-primary underline-offset-4 hover:underline"
+          className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
           href="https://aistudio.google.com/apikey"
           target="_blank"
           rel="noopener noreferrer"

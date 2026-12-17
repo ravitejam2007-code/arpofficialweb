@@ -15,6 +15,7 @@ export const Route = createFileRoute("/docs")({
       ogTitle: "ARPCODE Documentation",
       ogDescription: "Install, providers, commands, tools, config, and FAQ.",
       path: "/docs",
+      includeCanonical: false,
     }),
   notFoundComponent: DocsNotFound,
   component: DocsLayout,

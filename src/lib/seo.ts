@@ -11,6 +11,7 @@ export function buildPageHead({
   path,
   ogTitle,
   ogDescription,
+  includeCanonical = true,
   scripts,
 }: {
   title: string;
@@ -18,6 +19,7 @@ export function buildPageHead({
   path: string;
   ogTitle?: string;
   ogDescription?: string;
+  includeCanonical?: boolean;
   scripts?: HeadScript[];
 }) {
   const resolvedOgTitle = ogTitle ?? title;
@@ -39,7 +41,7 @@ export function buildPageHead({
       { name: "twitter:description", content: resolvedOgDescription },
       { name: "twitter:image", content: OG_IMAGE_URL },
     ],
-    links: [{ rel: "canonical", href: canonicalUrl }],
+    ...(includeCanonical ? { links: [{ rel: "canonical", href: canonicalUrl }] } : {}),
     ...(scripts ? { scripts } : {}),
   };
 }

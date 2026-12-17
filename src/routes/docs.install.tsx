@@ -144,7 +144,7 @@ arpcode --help
           href="https://ollama.ai"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-primary underline-offset-4 hover:underline"
+          className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
         >
           Ollama
         </a>{" "}
