@@ -33,7 +33,10 @@ function DocsIndex() {
       <P>
         These docs cover installation, configuring providers, the slash-command reference, the
         built-in tool system, and the configuration schema. If you're new, start with{" "}
-        <Link to="/docs/install" className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary">
+        <Link
+          to="/docs/install"
+          className="text-primary underline decoration-primary/60 underline-offset-4 hover:decoration-primary"
+        >
           Install
         </Link>
         .

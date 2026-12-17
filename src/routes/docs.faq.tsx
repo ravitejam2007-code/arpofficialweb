@@ -22,7 +22,7 @@ export const Route = createFileRoute("/docs/faq")({
                 name: "Where are my API keys stored?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Keys are stored in ~/.arp-code/config.json with file mode 0600 (owner read/write only). Environment variables override file values and are never persisted.",
+                  text: "In v1.0.1, keys are stored in ~/.arp-code/config.json. Environment variable overrides, enforced 0600 file permissions, and optional OS keychain storage are planned for v1.1.0.",
                 },
               },
               {
@@ -62,19 +62,14 @@ export const Route = createFileRoute("/docs/faq")({
     >
       <H2 id="keys">Where are my API keys stored?</H2>
       <P>
-        Keys live in <Code>~/.arp-code/config.json</Code> with file mode <Code>0600</Code> — owner
-        read/write only. Group and other have no access. On Windows the equivalent ACL is applied so
-        only the current user can read the file.
-      </P>
-      <P>
-        Environment variables (<Code>OPENROUTER_API_KEY</Code>, <Code>GROQ_API_KEY</Code>,{" "}
-        <Code>GEMINI_API_KEY</Code>) override file values at startup and are{" "}
-        <strong>never persisted to disk</strong>. If you'd rather not store a key on disk at all,
-        export it in your shell profile and skip <Code>/connect</Code>.
+        In v1.0.1, API keys configured during onboarding or via <Code>/connect</Code> are saved in{" "}
+        <Code>~/.arp-code/config.json</Code>.
       </P>
       <Callout>
-        OS keychain integration (macOS Keychain, Windows Credential Manager, Linux libsecret) is on
-        the v1.2 roadmap.
+        Reading keys from environment variables (<Code>OPENROUTER_API_KEY</Code>,{" "}
+        <Code>GROQ_API_KEY</Code>, <Code>GEMINI_API_KEY</Code>, <Code>OLLAMA_HOST</Code>), enforced{" "}
+        <Code>0600</Code> file mode (and Windows owner-only ACLs), and optional OS keychain
+        integration are <strong>planned for v1.1.0</strong>.
       </Callout>
 
       <H2 id="undo">Can I undo an edit ARPCODE made?</H2>
@@ -132,7 +127,7 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
           <Code>run_command</Code> call, which you'd see and approve).
         </li>
         <li>
-          Write to <Code>~/.arp-code</Code> from tool calls — that path is excluded.
+          Write files outside the project root — path restrictions and symlink checks block escapes.
         </li>
       </ul>
 
@@ -256,7 +251,7 @@ git reset --hard HEAD          # nuclear option`}</CodeBlock>
 
       <H2 id="files">What files does ARPCODE create on my machine?</H2>
       <CodeBlock lang="text">{`~/.arp-code/
-├── config.json     # provider keys, preferences (mode 0600)
+├── config.json     # provider keys, preferences
 ├── sessions/       # one JSON file per saved conversation
 └── cache/          # AGENTS.md, file index, model metadata`}</CodeBlock>
       <P>Remove the whole directory to factory-reset:</P>

@@ -7,17 +7,23 @@ export const Route = createFileRoute("/docs/providers")({
     buildPageHead({
       title: "Providers — ARPCODE Docs",
       description:
-        "Configure OpenRouter, Ollama, Groq, and Gemini. Required environment variables, API key sources, quota links, and example config blocks.",
+        "Configure OpenRouter, Ollama, Groq, and Gemini in ARPCODE. API key sources, quota links, and example config blocks.",
       path: "/docs/providers",
     }),
   component: () => (
     <DocPage
       eyebrow="docs / providers"
       title="LLM Providers"
-      lead="ARPCODE ships with four providers. Each one has a guided /connect flow, an env-var override, and a JSON config block."
+      lead="ARPCODE ships with four providers. Each one has a guided /connect flow and a JSON config block in ~/.arp-code/config.json."
     >
       <Table
-        headers={["Provider", "Type", "Free tier & quotas", "Env var", "Model example"]}
+        headers={[
+          "Provider",
+          "Type",
+          "Free tier & quotas",
+          "Env var (planned for v1.1.0)",
+          "Model example",
+        ]}
         rows={[
           [
             <Code>openrouter</Code>,
@@ -72,8 +78,9 @@ export const Route = createFileRoute("/docs/providers")({
       />
 
       <Callout>
-        Env vars take precedence over <Code>~/.arp-code/config.json</Code>. ARPCODE reads them on
-        startup and falls back to the stored config when unset.
+        In v1.0.1, provider settings are stored in <Code>~/.arp-code/config.json</Code>. Reading
+        keys from environment variables without persisting them to disk is{" "}
+        <strong>planned for v1.1.0</strong>.
       </Callout>
 
       <H2 id="openrouter">OpenRouter</H2>
@@ -115,13 +122,8 @@ export const Route = createFileRoute("/docs/providers")({
       </P>
 
       <H3>2. Connect</H3>
-      <CodeBlock lang="bash">{`# Interactive
-arpcode
-/connect openrouter
-
-# Or via env var
-export OPENROUTER_API_KEY=sk-or-...
-arpcode`}</CodeBlock>
+      <CodeBlock lang="bash">{`arpcode
+/connect openrouter`}</CodeBlock>
 
       <H3>3. Example config</H3>
       <CodeBlock lang="json">{`{
@@ -157,10 +159,7 @@ ollama pull <model-id>      # browse models at https://ollama.com/library`}</Cod
 
       <H3>3. Connect</H3>
       <CodeBlock lang="bash">{`arpcode
-/connect ollama
-# Or with a remote host:
-export OLLAMA_HOST=http://192.168.1.20:11434
-arpcode`}</CodeBlock>
+/connect ollama`}</CodeBlock>
 
       <H3>4. Example config</H3>
       <CodeBlock lang="json">{`{
@@ -204,9 +203,7 @@ arpcode`}</CodeBlock>
       </P>
 
       <H3>2. Connect</H3>
-      <CodeBlock lang="bash">{`export GROQ_API_KEY=gsk_...
-arpcode
-# or:
+      <CodeBlock lang="bash">{`arpcode
 /connect groq`}</CodeBlock>
 
       <H3>3. Example config</H3>
@@ -248,9 +245,7 @@ arpcode
       </P>
 
       <H3>2. Connect</H3>
-      <CodeBlock lang="bash">{`export GEMINI_API_KEY=...
-arpcode
-# or:
+      <CodeBlock lang="bash">{`arpcode
 /connect gemini`}</CodeBlock>
 
       <H3>3. Example config</H3>
@@ -283,8 +278,9 @@ arpcode
 
       <H2 id="storage">Where keys are stored</H2>
       <P>
-        Keys live in <Code>~/.arp-code/config.json</Code> with file mode <Code>0600</Code> (owner
-        read/write only). Env vars override file values and are never persisted to disk.
+        In v1.0.1, keys live in <Code>~/.arp-code/config.json</Code>. Environment variable
+        overrides, enforced <Code>0600</Code> file permissions, and optional OS keychain storage are{" "}
+        <strong>planned for v1.1.0</strong>.
       </P>
     </DocPage>
   ),

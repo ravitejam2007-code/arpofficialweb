@@ -55,8 +55,8 @@ function ChangelogPage() {
       <P>Planned features tracked in the documentation:</P>
       <ul className="list-disc pl-6 text-muted-foreground space-y-1.5">
         <li>
-          <strong className="text-foreground">v1.1</strong> — Git checkpoint commands{" "}
-          <Code>/undo</Code>, <Code>/redo</Code>, <Code>/diff</Code>, and <Code>/mcps</Code> server
+          <strong className="text-foreground">v1.1.0 (planned)</strong> — Git checkpoint commands{" "}
+          <Code>/undo</Code>, <Code>/redo</Code>, <Code>/diff</Code>, <Code>/mcps</Code> server
           management (see{" "}
           <Link
             to="/docs/commands"
@@ -64,11 +64,8 @@ function ChangelogPage() {
           >
             Slash Commands
           </Link>
-          ).
-        </li>
-        <li>
-          <strong className="text-foreground">v1.2</strong> — Native OS keychain integration for
-          macOS Keychain, Windows Credential Manager, and Linux <Code>libsecret</Code>.
+          ), plus environment variable key precedence, <Code>0600</Code> config file permissions,
+          and optional OS keychain integration.
         </li>
       </ul>
 
